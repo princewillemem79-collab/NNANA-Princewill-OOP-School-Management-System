@@ -1,0 +1,84 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// 🔹 ABSTRACTION: Abstract base class
+class Person {
+private:
+    string name;
+    int age;
+
+public:
+    // Constructor
+    Person(string n, int a) : name(n), age(a) {}
+
+    // 🔹 ENCAPSULATION: Public getters/setters
+    void setName(string n) { name = n; }
+    string getName() const { return name; }
+
+    void setAge(int a) { age = a; }
+    int getAge() const { return age; }
+
+    // Pure virtual function — must be implemented by subclasses
+    virtual void displayInfo() = 0;
+
+    virtual ~Person() {}
+};
+
+// 🔹 INHERITANCE: Derived class Student
+class Student : public Person {
+private:
+    string studentID;
+    string course;
+
+public:
+    Student(string n, int a, string id, string c)
+        : Person(n, a), studentID(id), course(c) {}
+
+    // POLYMORPHISM: Overriding displayInfo()
+    void displayInfo() override {
+        cout << "Student Name: " << getName()
+             << "\nAge: " << getAge()
+             << "\nStudent ID: " << studentID
+             << "\nCourse: " << course << endl;
+    }
+};
+
+// 🔹 INHERITANCE: Derived class Teacher
+class Teacher : public Person {
+private:
+    string employeeID;
+    string subject;
+
+public:
+    Teacher(string n, int a, string id, string s)
+        : Person(n, a), employeeID(id), subject(s) {}
+
+    // POLYMORPHISM: Overriding displayInfo()
+    void displayInfo() override {
+        cout << "Teacher Name: " << getName()
+             << "\nAge: " << getAge()
+             << "\nEmployee ID: " << employeeID
+             << "\nSubject: " << subject << endl;
+    }
+};
+
+// 🔹 MAIN PROGRAM
+int main() {
+    // Create objects
+    Student s1("Alice Johnson", 20, "STU101", "Computer Science");
+    Teacher t1("Mr. David", 40, "TCH501", "Mathematics");
+
+    // Polymorphism: base class pointers
+    Person* people[2];
+    people[0] = &s1;
+    people[1] = &t1;
+
+    cout << "--- School Information System ---\n" << endl;
+    for (int i = 0; i < 2; ++i) {
+        people[i]->displayInfo();
+        cout << "-----------------------------" << endl;
+    }
+
+    return 0;
+}
